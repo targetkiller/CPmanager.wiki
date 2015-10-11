@@ -13,7 +13,7 @@
 - 图片命名：PC 的兼容IE6的PNG8图，请以 XXX.ie6.png 来命名（兼容ie6可以用"_"前缀作用于样式，从而实现加载不同图的区分），移动端的2倍图请用 XXX@2x.png 来命名。
 例如：
 
-`
+```css
 /*
   ie6作用_background-image的图片，否则作用xxx.png。
   2倍图xxx@2x.png需要在媒体查询到高清屏时调用，可以使用生成工具CssGaga或其他Gulp、Grunt组件实现自动化处理。
@@ -26,7 +26,7 @@ _background-image:url(xxx.ie6.png);
 {
 	background-image:url(xxx@2x.png);
 }
-`
+```
 
 - 页面命名规范： 页面项目名需要符合语义，采用英文语法，用 "-" 中划线分词。例如 qzone-10th-summary 则是空间十周年聚合页项目。
 
@@ -87,11 +87,11 @@ PS：任何图片的宽高尺寸值请使用偶数（为了2倍图生成1倍图�
 
 手Q 自定义属性，可以在手Q上拉取信息。
 
-
+```html
   <meta itemprop="name" content="分享标题"/>
   <meta itemprop="description" name="description"  content="分享描述"/>
   <meta itemprop="image" content="图片url" />
-
+```
 
 3.引入微信jssdk
 
@@ -103,7 +103,9 @@ PS：任何图片的宽高尺寸值请使用偶数（为了2倍图生成1倍图�
 
 例如：
 
+```html
 <div style="position: absolute; opacity: 0; z-index: -1;"><img src=""/></div>
+```
 
 ## 08-管理规范
 
