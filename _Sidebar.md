@@ -1,6 +1,3 @@
 # 营收运营项目CP制作规范
-* [Home][home]
-* [Technical documentation][techdocs]
-* [User manual][usermanual]
-
+* [首页][home]
 [home]: https://github.com/targetkiller/CPmanager/wiki
