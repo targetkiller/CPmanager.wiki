@@ -86,6 +86,13 @@ css 文件和 js 文件可分开放在`css/`文件夹和`js/`文件夹。<br>
 - H5 参考模板地址 http://ui.qzone.com/qz-act/2015/1_mobile_framework/index.html
 - 更多参考实例列表 http://act.qzone.qq.com/
 
+> PC页面需要加入以下meta头
+该句加在head标签的第一行，目的是让IE浏览器默认以最高模式执行，避免有的用户IE浏览器默认以低版本执行
+
+```html
+<meta http-equiv="X-UA-Compatible" content="IE=edge"/>
+```
+
 > 确保交互可用性
 
 - 按钮元素：PC 上的按钮元素应该有 normal, hover, active(click) 状态，移动端按钮应该有 normal, active(touch) 状态；记得按标签加上title和alt属性。
@@ -132,6 +139,11 @@ PS：加载页面资源体积超过3M的话，一定要有 loading 页面，避�
 
 - PC兼容：PC 需要兼容到 IE7 及 IE7以上（可降级处理），IE6 保证可用即可。
 - 手机兼容：移动端需要兼顾到370px高度的效果，保证可用（IPhone4s下手机QQ带上下导航栏时的高度）。兼容各类机型的时候考虑顶部导航条的高度，必须兼容iPhone全系列手机机型。安卓的手机尺寸比较复杂，务必兼容主流手机。系统兼容 2.3 及以上。
+
+ > 活动需有对应的pc页和手机页
+
+- 如果是仅手机打开可查看的活动，那么要求使用pc打开时，能看到一个带二维码的pc活动页，扫二维码进入手机页面
+- 如果是仅pc打开可查看的活动，那么要求手机打开时，提示手机侧不支持
 
 ## 05-分享规范
 
@@ -193,23 +205,50 @@ setShareInfo({
 ```html
 <div style="position: absolute; opacity: 0; z-index: -1;"><img src="250x250.png"/></div>
 ```
-## 06-背景音乐
 
-- H5页面不得默认播放音乐，需有开关控制，点击开关再播放
+## 06-安全规范
 
-## 07-活动需有对应的pc页和手机页
+用户可输入的文本，输出到页面时需要做xss过滤
 
-- 如果是仅手机打开可查看的活动，那么要求使用pc打开时，能看到一个带二维码的pc活动页，扫二维码进入手机页面
+> 对插入到html之间的用户数据
 
-- 如果是仅pc打开可查看的活动，那么要求手机打开时，提示手机侧不支持
+例如
+```html
+<body>...ESCAPE UNTRUSTED DATA BEFORE PUTTING HERE...</body>
+ 
+ <div>...ESCAPE UNTRUSTED DATA BEFORE PUTTING HERE...</div>
+```
+需要进行htmlEncode的处理，具体为：
+```html
+& --> &amp;
+< --> &lt;
+> --> &gt;
+" --> &quot;
+' --> &#x27;     
+/ --> &#x2F;  
+```
+> 对插入到html元素的属性的用户数据，要对
 
-## 08-PC页面是否有加入以下meta头
+一定要用双引号把属性的值括起来，例如<div attr="$var"></div>
+对于安全的属性，进行htmlencode即可
+对于事件属性，例如onclick onmouseover等，需要按照情况3）的方式处理
+补充：安全的html属性包括 align, alink, alt, bgcolor, border, cellpadding, cellspacing, class, color, cols, colspan, coords, dir, face, height, hspace, ismap, lang, marginheight, marginwidth, multiple, nohref, noresize, noshade, nowrap, ref, rel, rev, rows, rowspan, scrolling, shape, span, summary, tabindex, title, usemap, valign, value, vlink, vspace, width
 
-- 该句加在head标签的第一行，目的是让IE浏览器默认以最高模式执行，避免有的用户IE浏览器默认以低版本执行
+>对插入到javascript上下文的用户数据，需要
 
-## 09-用户可输入的文本，输出到页面时需要做xss过滤
+将用户数据用引号括起来，例如 var a = "$var" 或者 var a = '$var';
+对用户数据进行javascriptEncode，需要处理的字符包括
 
-## 10-沟通及管理规范
+```html
+" --> \"
+' --> \'
+\n --> \\n
+\r --> \\r
+\ --> \\     
+/ --> \/  
+```
+
+## 07-沟通及管理规范
 
 > 正确的工作流程
 
@@ -244,4 +283,3 @@ setShareInfo({
 - 相互理解，并能接受实现不足的批评意见;
 
 - 反馈问题以文档记录+问题截图+必要视频重现的形式最好，理解不到位的地方马上电话沟通，避免理解不对称造成返工。
-
