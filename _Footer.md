@@ -1,1 +1,1 @@
-copyright Tencent ISUX
+copyright Tencent
