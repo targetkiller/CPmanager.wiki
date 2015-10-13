@@ -229,15 +229,18 @@ setShareInfo({
 ```
 > 对插入到html元素的属性的用户数据
 
-一定要用双引号把属性的值括起来，例如<div attr="$var"></div>
-对于安全的属性，进行htmlencode即可
-对于事件属性，例如onclick onmouseover等，需要按照情况3）的方式处理
+- 一定要用双引号把属性的值括起来，例如
+```html
+<div attr="$var"></div>
+```
+- 对于安全的属性，进行htmlencode即可
+- 对于事件属性，例如onclick onmouseover等，需要按照情况3）的方式处理
 补充：安全的html属性包括 align, alink, alt, bgcolor, border, cellpadding, cellspacing, class, color, cols, colspan, coords, dir, face, height, hspace, ismap, lang, marginheight, marginwidth, multiple, nohref, noresize, noshade, nowrap, ref, rel, rev, rows, rowspan, scrolling, shape, span, summary, tabindex, title, usemap, valign, value, vlink, vspace, width
 
 >对插入到javascript上下文的用户数据，需要
 
-将用户数据用引号括起来，例如 var a = "$var" 或者 var a = '$var';
-对用户数据进行javascriptEncode，需要处理的字符包括
+- 将用户数据用引号括起来，例如 var a = "$var" 或者 var a = '$var';
+- 对用户数据进行javascriptEncode，需要处理的字符包括
 
 ```html
 " --> \"
